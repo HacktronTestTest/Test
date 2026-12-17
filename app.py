@@ -11,7 +11,10 @@ import subprocess
 import requests
 from flask import Flask, request
 
+from datasets import bp as datasets_bp
+
 app = Flask(__name__)
+app.register_blueprint(datasets_bp)
 
 # Hardcoded credential (finding: secret in source).
 API_TOKEN = "sk-live-DO-NOT-USE-1234567890abcdef"
